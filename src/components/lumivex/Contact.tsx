@@ -19,7 +19,7 @@ const SERVICES = [
 ];
 
 const field =
-  "min-h-12 w-full border-b border-ivory/20 bg-transparent px-1 py-3 text-sm text-ivory placeholder:text-ivory/35 outline-none transition focus:border-gold focus:ring-0";
+  "min-h-12 w-full border-b border-ivory/20 bg-transparent px-1 py-3 text-[1.0625rem] text-ivory placeholder:text-ivory/35 outline-none transition focus:border-gold focus:ring-0";
 const compactField =
   "min-h-10 w-full border-b border-ivory/20 bg-transparent px-1 py-1 text-xs text-ivory placeholder:text-ivory/35 outline-none transition focus:border-gold focus:ring-0";
 
@@ -46,6 +46,10 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
       setForm((current) => ({ ...current, [key]: event.target.value }));
 
   const instagramUrl = `https://www.instagram.com/${STUDIO.instagram.replace(/^@/, "")}/`;
+  const formLabelClass = `grid gap-2 ${
+    homeLayout ? "text-[0.56rem]" : "text-[0.78rem]"
+  } uppercase tracking-[0.18em] text-ivory/55`;
+  const submitTextClass = homeLayout ? "text-[0.62rem]" : "text-[0.82rem]";
 
   return (
     <>
@@ -70,14 +74,18 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
               }`}
             >
               <div>
-                <p className="mb-4 text-[0.62rem] uppercase tracking-[0.32em] text-gold">
+                <p
+                  className={`mb-4 uppercase tracking-[0.32em] text-gold ${
+                    homeLayout ? "text-[0.62rem]" : "text-[0.82rem]"
+                  }`}
+                >
                   The beginning of something
                 </p>
                 <h2
                   className={`max-w-3xl font-display leading-[0.95] tracking-[-0.035em] text-ivory ${
                     homeLayout
                       ? "text-3xl lg:text-4xl xl:text-5xl"
-                      : "text-5xl sm:text-6xl lg:text-7xl"
+                      : "text-[3.1875rem] sm:text-[3.9375rem] lg:text-[4.6875rem]"
                   }`}
                 >
                   Tell us what you’re <em className="text-rose">getting ready for.</em>
@@ -85,7 +93,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
               </div>
               <p
                 className={`max-w-sm text-ivory/60 ${
-                  homeLayout ? "text-xs leading-5" : "text-sm leading-7 md:pb-1"
+                  homeLayout ? "text-xs leading-5" : "text-[1.0625rem] leading-8 md:pb-1"
                 }`}
               >
                 Share a few details and we’ll be in touch. For a quick conversation, call or text
@@ -101,7 +109,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
               {!homeLayout && (
                 <Reveal>
                   <div>
-                    <p className="mb-7 text-[0.58rem] uppercase tracking-[0.26em] text-gold-soft">
+                    <p className="mb-7 text-[0.78rem] uppercase tracking-[0.26em] text-gold-soft">
                       Visit or say hello
                     </p>
                     <address className="not-italic">
@@ -112,7 +120,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                           strokeWidth={1.4}
                           className="mt-1 shrink-0 text-gold"
                         />
-                        <p className="leading-7 text-ivory/80">
+                        <p className="text-[1.1875rem] leading-8 text-ivory/80">
                           {STUDIO.street}
                           <br />
                           {STUDIO.city}
@@ -120,7 +128,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                       </div>
                       <a
                         href={STUDIO.phoneHref}
-                        className="mt-5 flex items-center gap-3 text-xs text-ivory/80 transition-colors hover:text-gold-soft"
+                        className="mt-5 flex items-center gap-3 text-[0.9375rem] text-ivory/80 transition-colors hover:text-gold-soft"
                       >
                         <Phone
                           aria-hidden="true"
@@ -132,7 +140,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                       </a>
                       <a
                         href={`mailto:${STUDIO.email}`}
-                        className="mt-5 flex items-center gap-3 text-xs text-ivory/80 transition-colors hover:text-gold-soft"
+                        className="mt-5 flex items-center gap-3 text-[0.9375rem] text-ivory/80 transition-colors hover:text-gold-soft"
                       >
                         <Mail
                           aria-hidden="true"
@@ -146,7 +154,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                         href={instagramUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-5 flex items-center gap-3 text-xs text-ivory/80 transition-colors hover:text-gold-soft"
+                        className="mt-5 flex items-center gap-3 text-[0.9375rem] text-ivory/80 transition-colors hover:text-gold-soft"
                       >
                         <Instagram
                           aria-hidden="true"
@@ -160,13 +168,16 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                     </address>
                   </div>
                   <div className="mt-10 border-t border-ivory/15 pt-5">
-                    <p className="flex items-center gap-3 text-[0.58rem] uppercase tracking-[0.22em] text-gold">
+                    <p className="flex items-center gap-3 text-[0.78rem] uppercase tracking-[0.22em] text-gold">
                       <Clock aria-hidden="true" size={15} strokeWidth={1.4} />
                       Studio hours
                     </p>
                     <ul className="mt-4 space-y-3">
                       {STUDIO.hours.map((hours) => (
-                        <li key={hours.days} className="flex justify-between gap-5 text-xs">
+                        <li
+                          key={hours.days}
+                          className="flex justify-between gap-5 text-[0.9375rem]"
+                        >
                           <span className="text-ivory/75">{hours.days}</span>
                           <span className="text-right text-ivory/50">{hours.time}</span>
                         </li>
@@ -188,7 +199,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                       homeLayout ? "gap-x-4 gap-y-2" : "gap-x-8 gap-y-7"
                     } ${homeLayout ? "lg:grid-cols-2" : "sm:grid-cols-2"}`}
                   >
-                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                    <label className={formLabelClass}>
                       Full name
                       <input
                         id="contact-name"
@@ -200,7 +211,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                         onChange={set("name")}
                       />
                     </label>
-                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                    <label className={formLabelClass}>
                       Email address
                       <input
                         id="contact-email"
@@ -213,7 +224,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                         onChange={set("email")}
                       />
                     </label>
-                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                    <label className={formLabelClass}>
                       Phone number{" "}
                       <span className="normal-case tracking-normal text-ivory/35">optional</span>
                       <input
@@ -226,7 +237,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                         onChange={set("phone")}
                       />
                     </label>
-                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                    <label className={formLabelClass}>
                       Makeup service
                       <select
                         id="contact-service"
@@ -243,7 +254,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                       </select>
                     </label>
                     <label
-                      className={`grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55 ${homeLayout ? "lg:col-span-2" : "sm:col-span-2"}`}
+                      className={`${formLabelClass} ${homeLayout ? "lg:col-span-2" : "sm:col-span-2"}`}
                     >
                       Preferred booking date{" "}
                       <span className="normal-case tracking-normal text-ivory/35">optional</span>
@@ -256,7 +267,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                       />
                     </label>
                     <label
-                      className={`grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55 ${homeLayout ? "lg:col-span-2" : "sm:col-span-2"}`}
+                      className={`${formLabelClass} ${homeLayout ? "lg:col-span-2" : "sm:col-span-2"}`}
                     >
                       A little more about your plans
                       <textarea
@@ -271,7 +282,9 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                   </div>
                   <p
                     className={`text-ivory/45 ${
-                      homeLayout ? "mt-2 text-[0.62rem] leading-4" : "mt-5 text-xs leading-6"
+                      homeLayout
+                        ? "mt-2 text-[0.62rem] leading-4"
+                        : "mt-5 text-[0.9375rem] leading-7"
                     }`}
                   >
                     Your email app will open with these details ready to send. A booking is not
@@ -279,7 +292,7 @@ export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
                   </p>
                   <button
                     type="submit"
-                    className={`inline-flex w-full items-center justify-between border border-gold bg-gold-gradient px-5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-onyx transition-colors hover:border-ivory hover:bg-ivory sm:w-auto sm:min-w-64 ${
+                    className={`inline-flex w-full items-center justify-between border border-gold bg-gold-gradient px-5 ${submitTextClass} font-medium uppercase tracking-[0.2em] text-onyx transition-colors hover:border-ivory hover:bg-ivory sm:w-auto sm:min-w-64 ${
                       homeLayout ? "mt-3 min-h-10" : "mt-6 min-h-12"
                     }`}
                   >

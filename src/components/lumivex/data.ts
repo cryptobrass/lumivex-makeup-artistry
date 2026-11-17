@@ -3,6 +3,7 @@ export const NAV = [
   { id: "about", path: "/about", label: "About" },
   { id: "services", path: "/services", label: "Makeup Services" },
   { id: "portfolio", path: "/portfolio", label: "Portfolio" },
+  { id: "transformation", path: "/transformation", label: "Transformation" },
   { id: "bridal", path: "/bridal", label: "Bridal" },
   { id: "reviews", path: "/reviews", label: "Reviews" },
   { id: "contact", path: "/contact", label: "Contact" },

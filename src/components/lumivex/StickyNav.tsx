@@ -85,10 +85,10 @@ export function StickyNav() {
       >
         <div className="flex min-h-[4.25rem] items-center justify-between gap-1 px-2 sm:gap-4 sm:px-6">
           <Link to="/" onClick={closeMenu} className="group flex shrink-0 flex-col leading-none">
-            <span className="font-display text-[1.25rem] tracking-[0.22em] text-foil sm:text-2xl sm:tracking-[0.3em]">
+            <span className="font-display text-[1.5625rem] tracking-[0.22em] text-foil sm:text-3xl sm:tracking-[0.3em]">
               LUMIVEX
             </span>
-            <span className="mt-1 text-[0.48rem] uppercase tracking-[0.26em] text-ivory/55">
+            <span className="mt-1 text-[0.8rem] uppercase tracking-[0.26em] text-ivory/55">
               Makeup Artistry
             </span>
           </Link>

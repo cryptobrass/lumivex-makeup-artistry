@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import before from "@/assets/main project/y/000.jpg";
 import after from "@/assets/main project/y/001.jpg";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
@@ -31,6 +33,13 @@ export function BeforeAfter() {
           afterAlt="Client after her luminous soft-glam makeup transformation"
         />
       </Reveal>
+      <Link
+        to="/transformation"
+        className="mt-4 inline-flex items-center gap-2 text-[0.58rem] uppercase tracking-[0.2em] text-gold-soft transition-colors hover:text-ivory"
+      >
+        View more transformation
+        <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.5} />
+      </Link>
     </article>
   );
 }

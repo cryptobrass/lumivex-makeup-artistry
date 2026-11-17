@@ -439,3 +439,58 @@
     will-change: auto;
   }
 }
+
+:root[data-theme="light"] [class~="text-ivory/35"]:not(:hover):not(:focus-visible),
+:root[data-theme="light"] [class~="text-ivory/40"]:not(:hover):not(:focus-visible),
+:root[data-theme="light"] [class~="text-ivory/45"]:not(:hover):not(:focus-visible),
+:root[data-theme="light"] [class~="text-ivory/50"]:not(:hover):not(:focus-visible) {
+  color: color-mix(in srgb, var(--color-foreground) 82%, transparent);
+}
+
+:root[data-theme="light"] [class~="text-ivory/55"]:not(:hover):not(:focus-visible),
+:root[data-theme="light"] [class~="text-ivory/60"]:not(:hover):not(:focus-visible),
+:root[data-theme="light"] [class~="text-ivory/65"]:not(:hover):not(:focus-visible) {
+  color: color-mix(in srgb, var(--color-foreground) 88%, transparent);
+}
+
+:root[data-theme="light"] [class~="text-ivory/70"]:not(:hover):not(:focus-visible),
+:root[data-theme="light"] [class~="text-ivory/75"]:not(:hover):not(:focus-visible) {
+  color: color-mix(in srgb, var(--color-foreground) 92%, transparent);
+}
+
+:root[data-theme="light"] [class~="text-ivory/80"]:not(:hover):not(:focus-visible),
+:root[data-theme="light"] [class~="text-ivory/85"]:not(:hover):not(:focus-visible) {
+  color: color-mix(in srgb, var(--color-foreground) 96%, transparent);
+}
+
+:root[data-theme="light"] [class~="text-ivory/90"]:not(:hover):not(:focus-visible) {
+  color: var(--color-foreground);
+}
+
+:root[data-theme="light"] header nav[aria-label="Main"] a,
+:root[data-theme="light"] header nav[aria-label="Mobile"] a {
+  color: #000;
+}
+
+:root[data-theme="light"] header > div {
+  background-color: #fff3ea;
+  border-color: rgb(51 18 0 / 24%);
+}
+
+:root[data-theme="light"] footer {
+  --onyx: #fff3ea;
+  --espresso: #fff3ea;
+  --ivory: #331200;
+  --gold: #704316;
+  --gold-soft: #573412;
+  --gold-deep: #573412;
+  --rose: #704316;
+  --foreground: #331200;
+  --gradient-gold: linear-gradient(115deg, #704316, #87551f 45%, #704316 72%, #573412);
+  background-color: #fff3ea;
+  border-color: rgb(51 18 0 / 24%);
+}
+
+:root[data-theme="light"] [class*="placeholder:text-ivory/"]::placeholder {
+  color: color-mix(in srgb, var(--color-foreground) 75%, transparent);
+}
