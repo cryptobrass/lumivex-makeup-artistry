@@ -81,7 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Luxury makeup artistry in Beverly Hills, California." },
       { name: "author", content: "LUMIVEX Makeup Artistry" },
       { property: "og:title", content: "LUMIVEX Makeup Artistry" },
-      { property: "og:description", content: "Luxury makeup artistry in Beverly Hills, California." },
+      {
+        property: "og:description",
+        content: "Luxury makeup artistry in Beverly Hills, California.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -90,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/utm-favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

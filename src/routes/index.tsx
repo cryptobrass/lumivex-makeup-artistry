@@ -1,12 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/lumivex/Hero";
-import { StickyNav } from "@/components/lumivex/StickyNav";
-import { About } from "@/components/lumivex/About";
-import { Services } from "@/components/lumivex/Services";
-import { Portfolio } from "@/components/lumivex/Portfolio";
-import { Bridal } from "@/components/lumivex/Bridal";
-import { Reviews } from "@/components/lumivex/Reviews";
 import { Contact } from "@/components/lumivex/Contact";
+import { SiteLayout } from "@/components/lumivex/SiteLayout";
 
 const TITLE = "LUMIVEX Makeup Artistry | Luxury Makeup Artist in Beverly Hills";
 const DESC =
@@ -28,15 +23,9 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="overflow-x-hidden">
-      <StickyNav />
+    <SiteLayout showStudioDetails={false}>
       <Hero />
-      <About />
-      <Services />
-      <Portfolio />
-      <Bridal />
-      <Reviews />
-      <Contact />
-    </main>
+      <Contact homeLayout />
+    </SiteLayout>
   );
 }

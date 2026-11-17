@@ -1,103 +1,298 @@
-import { useState, type FormEvent } from "react";
-import { MapPin, Phone, Mail, Instagram, Clock } from "lucide-react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { ArrowUpRight, Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { SectionHeading } from "./SectionHeading";
-import { NAV, STUDIO } from "./data";
+import { STUDIO } from "./data";
+import { BeforeAfter } from "./BeforeAfter";
+import { StudioDetails } from "./StudioDetails";
+
+const SERVICES = [
+  "Bridal Makeup",
+  "Soft Glam",
+  "Full Glam",
+  "Natural Makeup",
+  "Editorial Makeup",
+  "Special Occasion Makeup",
+  "Photoshoot Makeup",
+  "Ageless Beauty",
+  "Airbrush Finish",
+  "Private Lessons",
+];
 
 const field =
-  "w-full [color-scheme:dark] rounded-2xl border border-input bg-background/60 px-5 py-3.5 text-ivory placeholder:text-muted-foreground/70 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30";
+  "min-h-12 w-full border-b border-ivory/20 bg-transparent px-1 py-3 text-sm text-ivory placeholder:text-ivory/35 outline-none transition focus:border-gold focus:ring-0";
+const compactField =
+  "min-h-10 w-full border-b border-ivory/20 bg-transparent px-1 py-1 text-xs text-ivory placeholder:text-ivory/35 outline-none transition focus:border-gold focus:ring-0";
 
-export function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", date: "", service: "Bridal", message: "" });
+export function Contact({ homeLayout = false }: { homeLayout?: boolean }) {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    date: "",
+    service: "Bridal Makeup",
+    message: "",
+  });
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     const subject = `Booking inquiry — ${form.service}`;
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nEvent date: ${form.date}\nService: ${form.service}\n\n${form.message}`;
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || "Not provided"}\nPreferred date: ${form.date || "Not provided"}\nService: ${form.service}\n\n${form.message}`;
     window.location.href = `mailto:${STUDIO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
+  const set =
+    (key: keyof typeof form) =>
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+      setForm((current) => ({ ...current, [key]: event.target.value }));
+
+  const instagramUrl = `https://www.instagram.com/${STUDIO.instagram.replace(/^@/, "")}/`;
 
   return (
-    <section id="contact" className="px-6 pt-24 md:pt-36">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading script="Let’s create magic" title="Contact" intro="Tell us about your day — we reply within 24 hours." />
-
-        <div className="grid gap-10 md:grid-cols-5">
-          <Reveal className="space-y-6 md:col-span-2">
-            {[
-              { icon: MapPin, label: "Studio", value: `${STUDIO.street}\n${STUDIO.city}` },
-              { icon: Phone, label: "Call or text", value: STUDIO.phone, href: STUDIO.phoneHref },
-              { icon: Mail, label: "Email", value: STUDIO.email, href: `mailto:${STUDIO.email}` },
-              { icon: Instagram, label: "Instagram", value: STUDIO.instagram },
-            ].map((c) => (
-              <div key={c.label} className="flex gap-4">
-                <span className="pill-shade shade-rose inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
-                  <c.icon className="h-5 w-5" strokeWidth={1.5} />
-                </span>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.25em] text-gold">{c.label}</p>
-                  {c.href ? (
-                    <a href={c.href} className="text-ivory hover:text-gold-soft">{c.value}</a>
-                  ) : (
-                    <p className="whitespace-pre-line text-ivory">{c.value}</p>
-                  )}
-                </div>
+    <>
+      <section
+        id="contact"
+        className={`bg-espresso px-6 sm:px-10 ${
+          homeLayout ? "pb-12 pt-0 md:pb-16" : "pb-24 pt-12 md:pb-36 md:pt-20"
+        }`}
+      >
+        <div
+          className={`mx-auto max-w-7xl ${homeLayout ? "grid items-start gap-8 md:grid-cols-2 lg:gap-12" : ""}`}
+        >
+          {homeLayout && <BeforeAfter />}
+          <div
+            className={`min-w-0 ${homeLayout ? "border border-gold/25 bg-onyx/30 p-4 sm:p-5" : ""}`}
+          >
+            <Reveal
+              className={`grid border-b border-ivory/15 ${
+                homeLayout
+                  ? "mb-4 gap-3 pb-4"
+                  : "mb-12 gap-6 pb-8 md:mb-14 md:grid-cols-[1fr_auto] md:items-end md:pb-10"
+              }`}
+            >
+              <div>
+                <p className="mb-4 text-[0.62rem] uppercase tracking-[0.32em] text-gold">
+                  The beginning of something
+                </p>
+                <h2
+                  className={`max-w-3xl font-display leading-[0.95] tracking-[-0.035em] text-ivory ${
+                    homeLayout
+                      ? "text-3xl lg:text-4xl xl:text-5xl"
+                      : "text-5xl sm:text-6xl lg:text-7xl"
+                  }`}
+                >
+                  Tell us what you’re <em className="text-rose">getting ready for.</em>
+                </h2>
               </div>
-            ))}
-            <div className="rounded-3xl border border-border bg-card p-6">
-              <p className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold">
-                <Clock className="h-4 w-4" /> Studio hours
+              <p
+                className={`max-w-sm text-ivory/60 ${
+                  homeLayout ? "text-xs leading-5" : "text-sm leading-7 md:pb-1"
+                }`}
+              >
+                Share a few details and we’ll be in touch. For a quick conversation, call or text
+                the studio.
               </p>
-              <ul className="mt-4 space-y-2 text-sm">
-                {STUDIO.hours.map((h) => (
-                  <li key={h.days} className="flex justify-between gap-4">
-                    <span className="text-ivory">{h.days}</span>
-                    <span className="text-right text-muted-foreground">{h.time}</span>
-                  </li>
-                ))}
-              </ul>
+            </Reveal>
+
+            <div
+              className={`grid ${
+                homeLayout ? "gap-4" : "gap-14 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24"
+              }`}
+            >
+              {!homeLayout && (
+                <Reveal>
+                  <div>
+                    <p className="mb-7 text-[0.58rem] uppercase tracking-[0.26em] text-gold-soft">
+                      Visit or say hello
+                    </p>
+                    <address className="not-italic">
+                      <div className="flex gap-3">
+                        <MapPin
+                          aria-hidden="true"
+                          size={18}
+                          strokeWidth={1.4}
+                          className="mt-1 shrink-0 text-gold"
+                        />
+                        <p className="leading-7 text-ivory/80">
+                          {STUDIO.street}
+                          <br />
+                          {STUDIO.city}
+                        </p>
+                      </div>
+                      <a
+                        href={STUDIO.phoneHref}
+                        className="mt-5 flex items-center gap-3 text-xs text-ivory/80 transition-colors hover:text-gold-soft"
+                      >
+                        <Phone
+                          aria-hidden="true"
+                          size={16}
+                          strokeWidth={1.4}
+                          className="text-gold"
+                        />
+                        {STUDIO.phone}
+                      </a>
+                      <a
+                        href={`mailto:${STUDIO.email}`}
+                        className="mt-5 flex items-center gap-3 text-xs text-ivory/80 transition-colors hover:text-gold-soft"
+                      >
+                        <Mail
+                          aria-hidden="true"
+                          size={16}
+                          strokeWidth={1.4}
+                          className="text-gold"
+                        />
+                        {STUDIO.email}
+                      </a>
+                      <a
+                        href={instagramUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-5 flex items-center gap-3 text-xs text-ivory/80 transition-colors hover:text-gold-soft"
+                      >
+                        <Instagram
+                          aria-hidden="true"
+                          size={16}
+                          strokeWidth={1.4}
+                          className="text-gold"
+                        />
+                        {STUDIO.instagram}
+                        <ArrowUpRight aria-hidden="true" size={13} className="text-ivory/45" />
+                      </a>
+                    </address>
+                  </div>
+                  <div className="mt-10 border-t border-ivory/15 pt-5">
+                    <p className="flex items-center gap-3 text-[0.58rem] uppercase tracking-[0.22em] text-gold">
+                      <Clock aria-hidden="true" size={15} strokeWidth={1.4} />
+                      Studio hours
+                    </p>
+                    <ul className="mt-4 space-y-3">
+                      {STUDIO.hours.map((hours) => (
+                        <li key={hours.days} className="flex justify-between gap-5 text-xs">
+                          <span className="text-ivory/75">{hours.days}</span>
+                          <span className="text-right text-ivory/50">{hours.time}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              )}
+
+              <Reveal delay={homeLayout ? 0 : 120}>
+                <form
+                  onSubmit={onSubmit}
+                  className={`border-y border-gold/25 ${
+                    homeLayout ? "py-3 sm:py-4" : "py-6 sm:py-8"
+                  }`}
+                >
+                  <div
+                    className={`grid ${
+                      homeLayout ? "gap-x-4 gap-y-2" : "gap-x-8 gap-y-7"
+                    } ${homeLayout ? "lg:grid-cols-2" : "sm:grid-cols-2"}`}
+                  >
+                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                      Full name
+                      <input
+                        id="contact-name"
+                        required
+                        autoComplete="name"
+                        placeholder="Your name"
+                        className={homeLayout ? compactField : field}
+                        value={form.name}
+                        onChange={set("name")}
+                      />
+                    </label>
+                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                      Email address
+                      <input
+                        id="contact-email"
+                        required
+                        type="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        className={homeLayout ? compactField : field}
+                        value={form.email}
+                        onChange={set("email")}
+                      />
+                    </label>
+                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                      Phone number{" "}
+                      <span className="normal-case tracking-normal text-ivory/35">optional</span>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="(310) 555-0123"
+                        className={homeLayout ? compactField : field}
+                        value={form.phone}
+                        onChange={set("phone")}
+                      />
+                    </label>
+                    <label className="grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55">
+                      Makeup service
+                      <select
+                        id="contact-service"
+                        required
+                        className={homeLayout ? compactField : field}
+                        value={form.service}
+                        onChange={set("service")}
+                      >
+                        {SERVICES.map((service) => (
+                          <option key={service} className="bg-card">
+                            {service}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label
+                      className={`grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55 ${homeLayout ? "lg:col-span-2" : "sm:col-span-2"}`}
+                    >
+                      Preferred booking date{" "}
+                      <span className="normal-case tracking-normal text-ivory/35">optional</span>
+                      <input
+                        id="contact-date"
+                        type="date"
+                        className={homeLayout ? compactField : field}
+                        value={form.date}
+                        onChange={set("date")}
+                      />
+                    </label>
+                    <label
+                      className={`grid gap-2 text-[0.56rem] uppercase tracking-[0.18em] text-ivory/55 ${homeLayout ? "lg:col-span-2" : "sm:col-span-2"}`}
+                    >
+                      A little more about your plans
+                      <textarea
+                        id="contact-message"
+                        rows={homeLayout ? 2 : 4}
+                        placeholder="Event, venue, date or the look you have in mind…"
+                        className={`${homeLayout ? compactField : field} resize-y`}
+                        value={form.message}
+                        onChange={set("message")}
+                      />
+                    </label>
+                  </div>
+                  <p
+                    className={`text-ivory/45 ${
+                      homeLayout ? "mt-2 text-[0.62rem] leading-4" : "mt-5 text-xs leading-6"
+                    }`}
+                  >
+                    Your email app will open with these details ready to send. A booking is not
+                    confirmed until the studio replies.
+                  </p>
+                  <button
+                    type="submit"
+                    className={`inline-flex w-full items-center justify-between border border-gold bg-gold-gradient px-5 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-onyx transition-colors hover:border-ivory hover:bg-ivory sm:w-auto sm:min-w-64 ${
+                      homeLayout ? "mt-3 min-h-10" : "mt-6 min-h-12"
+                    }`}
+                  >
+                    Prepare inquiry email
+                    <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.5} />
+                  </button>
+                </form>
+              </Reveal>
             </div>
-          </Reveal>
-
-          <Reveal delay={150} className="md:col-span-3">
-            <form onSubmit={onSubmit} className="space-y-4 rounded-[2rem] border border-border bg-card p-6 shadow-card md:p-10">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input required placeholder="Your name" className={field} value={form.name} onChange={set("name")} aria-label="Your name" />
-                <input required type="email" placeholder="Email address" className={field} value={form.email} onChange={set("email")} aria-label="Email address" />
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input type="date" className={field} value={form.date} onChange={set("date")} aria-label="Event date" />
-                <select className={field} value={form.service} onChange={set("service")} aria-label="Service">
-                  {["Bridal", "Soft Glam", "Evening Full Glam", "Ageless Beauty", "Editorial & Photoshoot", "Airbrush Finish", "Private Lesson"].map((s) => (
-                    <option key={s} className="bg-card">{s}</option>
-                  ))}
-                </select>
-              </div>
-              <textarea rows={5} placeholder="Tell us about your event, venue and look you love…" className={field} value={form.message} onChange={set("message")} aria-label="Message" />
-              <button type="submit" className="w-full rounded-full bg-gold-gradient px-8 py-4 text-sm font-medium uppercase tracking-[0.25em] text-onyx shadow-glow transition-transform hover:-translate-y-0.5">
-                Send my inquiry
-              </button>
-            </form>
-          </Reveal>
+          </div>
         </div>
-      </div>
-
-      <footer className="mt-24 border-t border-border py-12 text-center">
-        <p className="font-display text-3xl tracking-[0.5em] text-foil">LUMIVEX</p>
-        <p className="font-script text-2xl text-ivory">Makeup Artistry</p>
-        <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-          {NAV.map((n) => (
-            <li key={n.id}>
-              <a href={`#${n.id}`} className="hover:text-gold">{n.label}</a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {STUDIO.name} · {STUDIO.street}, {STUDIO.city}
-        </p>
-      </footer>
-    </section>
+      </section>
+      {homeLayout && <StudioDetails />}
+    </>
   );
 }

@@ -1,68 +1,95 @@
-import heroAsset from "@/assets/lumivex-hero.png.asset.json";
-import { NAV } from "./data";
+import { useEffect, useRef } from "react";
+import { Link } from "@tanstack/react-router";
+import portrait from "@/assets/portfolio-1.jpg";
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    let frame = 0;
+    const updateParallax = () => {
+      frame = 0;
+      const progress = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : Math.min(Math.max(window.scrollY, 0), hero.offsetHeight) * 0.08;
+      hero.style.setProperty("--hero-parallax", `${progress}px`);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateParallax);
+    };
+
+    updateParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <section id="home" className="relative min-h-svh overflow-hidden">
+    <section
+      id="home"
+      ref={heroRef}
+      className="dark-surface relative isolate min-h-svh overflow-hidden bg-onyx"
+    >
       <img
-        src={heroAsset.url}
-        alt="Woman with radiant, glowing makeup gazing upward beside her reflection in a vanity mirror"
-        width={1672}
-        height={941}
-        className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+        src={portrait}
+        alt="Editorial close-up of a model with luminous bronze makeup and a sculpted berry lip"
+        width={896}
+        height={1152}
+        fetchPriority="high"
+        className="hero-parallax-image absolute inset-y-0 right-0 h-full w-full object-cover object-[center_38%] md:w-[82%] md:object-[center_42%]"
       />
-      <div className="absolute inset-0 bg-veil" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,#080707_0%,rgba(8,7,7,0.94)_18%,rgba(8,7,7,0.68)_42%,rgba(8,7,7,0.08)_78%),linear-gradient(0deg,#080707_0%,rgba(8,7,7,0.52)_22%,transparent_62%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_28%,rgba(214,180,119,0.12),transparent_38%)]" />
 
-      <div className="relative z-10 flex min-h-svh flex-col">
-        {/* Brand + seven lipstick-shade menu pills */}
-        <header className="px-4 pt-6 md:pt-8">
-          <div className="animate-rise text-center">
-            <p className="font-display text-3xl tracking-[0.5em] text-foil md:text-5xl">LUMIVEX</p>
-            <p className="-mt-1 font-script text-2xl text-ivory md:text-3xl">Makeup Artistry</p>
-          </div>
-          <nav aria-label="Main" className="mx-auto mt-5 max-w-5xl">
-            <ul className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
-              {NAV.map((item, i) => (
-                <li key={item.id} className="animate-rise" style={{ animationDelay: `${200 + i * 90}ms` }}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`pill-shade ${item.shade} inline-flex rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] md:px-6 md:py-2.5 md:text-sm`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </header>
+      <div className="relative z-10 flex min-h-svh flex-col justify-end px-6 pb-10 pt-32 sm:px-10 sm:pb-14 md:px-16 md:pb-16">
+        <div className="absolute left-6 top-32 hidden border-l border-gold/60 pl-3 font-sans text-[0.58rem] uppercase leading-[1.8] tracking-[0.28em] text-ivory/70 sm:block md:left-16">
+          The modern
+          <br />
+          beauty house
+          <br />
+          of Beverly Hills
+        </div>
 
-        {/* Headline */}
-        <div className="mt-auto px-6 pb-14 md:px-14 md:pb-20">
-          <div className="max-w-xl animate-rise" style={{ animationDelay: "900ms" }}>
-            <p className="text-xs uppercase tracking-[0.4em] text-gold-soft md:text-sm">Beverly Hills · Los Angeles</p>
-            <h1 className="mt-3 text-5xl leading-[0.95] text-ivory md:text-7xl">
-              Reveal the <em className="text-foil not-italic">glow</em>
-              <br />
-              you’ve always had.
-            </h1>
-            <p className="mt-5 max-w-md text-base text-ivory/80 md:text-lg">
-              Luxury makeup for every age, every face, every moment that matters.
+        <div className="mb-12 max-w-4xl animate-rise md:mb-14">
+          <p className="mb-5 flex items-center gap-3 text-[0.62rem] uppercase tracking-[0.32em] text-gold-soft sm:text-xs">
+            <span className="h-px w-9 bg-gold/80" />
+            Makeup artistry, considered
+          </p>
+          <h1 className="max-w-4xl font-display text-[clamp(4.5rem,10vw,9rem)] leading-[0.79] tracking-[-0.055em] text-ivory">
+            A ritual of
+            <br />
+            becoming <em className="text-foil">you.</em>
+          </h1>
+          <div className="mt-8 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
+            <p className="max-w-sm text-sm leading-7 text-ivory/75 sm:text-base">
+              Modern, soul-revealing makeup for the moments that become part of your story.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3">
               <a
                 href="#contact"
-                className="inline-flex rounded-full bg-gold-gradient px-7 py-3 text-sm font-medium uppercase tracking-[0.2em] text-onyx shadow-glow transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center justify-center border border-gold bg-gold-gradient px-6 text-[0.66rem] font-medium uppercase tracking-[0.2em] text-onyx transition-colors hover:border-ivory hover:bg-ivory"
               >
-                Book Your Glow
+                Reserve your session
               </a>
-              <a
-                href="#portfolio"
-                className="inline-flex rounded-full border border-gold-soft/60 px-7 py-3 text-sm uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-ivory/10"
+              <Link
+                to="/portfolio"
+                className="inline-flex min-h-12 items-center justify-center border border-ivory/45 bg-onyx/20 px-6 text-[0.66rem] uppercase tracking-[0.2em] text-ivory backdrop-blur-sm transition-colors hover:border-gold hover:text-gold-soft"
               >
-                View Portfolio
-              </a>
+                Discover the work
+              </Link>
             </div>
           </div>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-ivory/20 pt-4 text-[0.56rem] uppercase tracking-[0.22em] text-ivory/65 sm:text-[0.62rem]">
+          <span>LUMIVEX · Makeup Artistry</span>
+          <span className="hidden sm:inline">Beverly Hills · Los Angeles</span>
+          <span>34°04′ N — 118°24′ W</span>
         </div>
       </div>
     </section>

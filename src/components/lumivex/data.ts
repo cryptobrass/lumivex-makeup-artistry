@@ -1,11 +1,11 @@
 export const NAV = [
-  { id: "home", label: "Home", shade: "shade-rose" },
-  { id: "about", label: "About", shade: "shade-coral" },
-  { id: "services", label: "Makeup Services", shade: "shade-fuchsia" },
-  { id: "portfolio", label: "Portfolio", shade: "shade-berry" },
-  { id: "bridal", label: "Bridal", shade: "shade-ruby" },
-  { id: "reviews", label: "Reviews", shade: "shade-mauve" },
-  { id: "contact", label: "Contact", shade: "shade-plum" },
+  { id: "home", path: "/", label: "Home" },
+  { id: "about", path: "/about", label: "About" },
+  { id: "services", path: "/services", label: "Makeup Services" },
+  { id: "portfolio", path: "/portfolio", label: "Portfolio" },
+  { id: "bridal", path: "/bridal", label: "Bridal" },
+  { id: "reviews", path: "/reviews", label: "Reviews" },
+  { id: "contact", path: "/contact", label: "Contact" },
 ] as const;
 
 export const STUDIO = {
