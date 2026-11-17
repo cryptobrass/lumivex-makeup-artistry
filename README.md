@@ -1,44 +1,45 @@
 # Lumivex Makeup Artistry
 
-i want you to create a very creative looking site that will appeal to women, the site is LUMIVEX Makeup Artistry. the reference image will be the background image for the homepage and i will want the 7 buttons to appear on the upper part of the image with color buttons that will be very contrasting with the image that i give you
+# WELCOME TO YOU ENJOY WEBSITE TEMPLATE!
 
-let the site and pages be in this format that aligns with this color theme
+Thank you for downloading this template from **Uncle T Media**.
 
-I will be happy to make all the images and cards appear into position from the bottom, let it be a one page website with all the links leading to the same page. Let all the names and address be USA based
+Your website template is ready for customization!
 
-Recommended menu:
+## WHAT NEXT?
 
-1. Home
+To get your website running:
 
-2. About
+1. Extract the ZIP file.
+2. Open the extracted project folder in Visual Studio Code.
+3. Open the terminal inside VS Code.
+4. Run `npm install`.
+5. Run `npm run dev`.
+6. Open the local address displayed in your terminal to view your website.
 
-3. Makeup Services
+For additional setup instructions, open the README.md file included in this folder.
 
-4. Portfolio
+## NEED HELP CUSTOMIZING YOUR WEBSITE?
 
-5. Bridal
+Don't want to deal with the technical work?
 
-6. Reviews
+**LET UNCLE T MEDIA DO IT FOR YOU!**
 
-7. Contact
+We can help you:
+- Replace the demo content with your business information.
+- Add your logo, images and branding.
+- Change colours, fonts and website sections.
+- Add or modify pages and features.
+- Prepare your website for deployment.
 
-This project was built with [Lovable](https://lovable.dev).
+**You Choose. We Create. Everyone Grows.**
 
-## Build with Lovable
+Contact us for customization:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f30269b0-33c9-4996-8804-bd734c4bef8f).
+**Website:** https://www.uncletmedia.com
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+**Email:** info@uncletmedia.com
 
-## Development
+**Telegram:** @uncletmedia747
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+*Your website. Your identity. Professionally customized.*
